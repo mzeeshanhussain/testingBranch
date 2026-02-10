@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirect Tester</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; padding: 16px; }
+      textarea, input, select { width: 100%; padding: 10px; font-size: 14px; margin: 6px 0 12px; }
+      button { padding: 10px 14px; font-size: 14px; cursor: pointer; }
+      code { word-break: break-all; display: block; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <h2>Redirect Tester</h2>
+
+    <div>Current URL:</div>
+    <code id="current"></code>
+
+    <p></p>
+
+    <label>Target URL (paste full URL)</label>
+    <textarea id="target" rows="6" placeholder="https://adobephotoshop.app.link/..."></textarea>
+
+    <label>Redirect method</label>
+    <select id="method">
+      <option value="href">window.location.href</option>
+      <option value="replace">window.location.replace</option>
+    </select>
+
+    <label>Delay (ms)</label>
+    <input id="delay" type="number" value="500" />
+
+    <button id="go">Go</button>
+
+    <p>Tip: you can also open with <code>?target=...</code> (URL-encoded).</p>
+
+    <script>
+      const qs = new URLSearchParams(window.location.search);
+      const current = document.getElementById("current");
+      const targetEl = document.getElementById("target");
+      const delayEl = document.getElementById("delay");
+      const methodEl = document.getElementById("method");
+
+      current.textContent = window.location.href;
+
+      const targetFromQS = qs.get("target");
+      if (targetFromQS) targetEl.value = targetFromQS;
+
+      document.getElementById("go").addEventListener("click", () => {
+        const target = targetEl.value.trim();
+        if (!target) return alert("Paste a target URL first.");
+        const delay = Number(delayEl.value || 0);
+        const method = methodEl.value;
+
+        setTimeout(() => {
+          if (method === "replace") window.location.replace(target);
+          else window.location.href = target;
+        }, delay);
+      });
+    </script>
+  </body>
+</html>
